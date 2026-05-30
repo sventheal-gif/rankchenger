@@ -31,21 +31,21 @@ client.on('messageCreate', async (message) => {
     if (message.author.bot) return;
 
     //　ニックネーム変更
-    if (message.content.toLowerCase().startsWith('!rank?')) {
+    if (message.content.toLowerCase().startsWith('!r')) {
         let rank =message.content.toLowerCase().split('?');
         if(rank.length === 1){
-            message.reply('!rank?ダイヤ1 のように入力してください');
+            message.reply('!rダイヤ1 のように入力してください');
         }{
-        let name =message.member.displayName.split('rank：');
-        await message.member.setNickname(name[0] + ' rank：' + rank[1]);
-        message.reply('変更完了→'+ name[0] + ' rank：' + rank[1]);
+        let name =message.member.displayName.split('🏅:');
+        await message.member.setNickname(name[0] + '🏅:' + rank[1]);
+        message.reply('変更完了→'+ name[0] + '🏅:' + rank[1]);
         console.log(`📝 ${message.author.tag} が ランク変更 コマンドを使用`);
         }
    }
 
    //　ランク削除
-    if (message.content.toLowerCase().startsWith('!delrank')) {
-        let name =message.member.displayName.split('rank：');
+    if (message.content.toLowerCase().startsWith('!d')) {
+        let name =message.member.displayName.split('🏅:');
         await message.member.setNickname(name[0]);
         message.reply('変更完了→'+ name[0]);
         console.log(`📝 ${message.author.tag} が ランク削除 コマンドを使用`);
