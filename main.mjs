@@ -32,7 +32,7 @@ client.on('messageCreate', async (message) => {
 
     //　ニックネーム変更
     if (message.content.toLowerCase().startsWith('!r')) {
-        let rank =message.content.toLowerCase().split('?');
+        let rank =message.content.toLowerCase().split('!r');
         if(rank.length === 1){
             message.reply('!rダイヤ1 のように入力してください');
         }{
